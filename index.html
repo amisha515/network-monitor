@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseNet | Real-Time Network Bandwidth Monitor</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Computer Networks Project</p>
+          <h1>Real-Time Network Bandwidth Monitor</h1>
+          <p class="hero-text">
+            A live dashboard for observing actual system interfaces, tracking inbound and outbound throughput,
+            and demonstrating practical network observability with a polished UI.
+          </p>
+          <div class="hero-badges">
+            <span>Live Interface Counters</span>
+            <span>Throughput Graphing</span>
+            <span>CN Demo Ready</span>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="panel-label">Live Status</div>
+          <div class="pulse-wrap">
+            <div class="pulse-ring"></div>
+            <div class="pulse-core"></div>
+          </div>
+          <p id="last-updated">Waiting for data stream...</p>
+        </div>
+      </section>
+
+      <section class="metrics-grid" id="summary-cards"></section>
+
+      <section class="dashboard-grid">
+        <article class="panel chart-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Traffic Trend</p>
+              <h2>Total Throughput</h2>
+            </div>
+            <p class="panel-note">Last 45 seconds</p>
+          </div>
+          <canvas id="throughput-chart" width="960" height="360"></canvas>
+        </article>
+
+        <article class="panel insights-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="panel-kicker">Project Highlights</p>
+              <h2>Why This Stands Out</h2>
+            </div>
+          </div>
+          <div id="project-notes" class="notes-list"></div>
+        </article>
+      </section>
+
+      <section class="panel interfaces-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Adapters</p>
+            <h2>Interface Activity</h2>
+          </div>
+          <p class="panel-note">Sorted by live throughput</p>
+        </div>
+        <div id="interface-grid" class="interface-grid"></div>
+      </section>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
